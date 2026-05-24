@@ -1,0 +1,696 @@
+{
+    "metadata": {
+        "name": "PEI Demo Knowledge Base",
+        "description": "Reprezentatywna baza wiedzy dla dema Asystenta AI Platformy Edukacyjno-Informacyjnej (PEI). Pokrywa 5 kategorii merytorycznych typowych dla zarządzania sektorem ochrony zdrowia w Polsce.",
+        "version": "1.0",
+        "generated_at": "2026-05-23",
+        "language": "pl",
+        "total_documents": 20,
+        "total_chunks": 48,
+        "categories": [
+            "regulacje",
+            "finanse",
+            "operacyjne",
+            "kryzysowe",
+            "hr"
+        ]
+    },
+    "documents": [
+        {
+            "doc_id": "ustawa_dzialalnosc_lecznicza_2026",
+            "doc_title": "Ustawa o działalności leczniczej (tekst jedn. Dz.U. 2026, poz. 156)",
+            "doc_type": "ustawa",
+            "category": "regulacje",
+            "publisher": "Sejm RP",
+            "publication_date": "2026-01-15",
+            "version": "tekst jednolity 2026",
+            "tags": [
+                "podmiot leczniczy",
+                "działalność lecznicza",
+                "rejestracja",
+                "wymogi"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "udl_2026_c01",
+                    "section": "Art. 4 ust. 1",
+                    "page": 3,
+                    "text": "Podmiotami leczniczymi są: przedsiębiorcy w rozumieniu przepisów ustawy z dnia 6 marca 2018 r. - Prawo przedsiębiorców we wszelkich formach przewidzianych dla wykonywania działalności gospodarczej, samodzielne publiczne zakłady opieki zdrowotnej, jednostki budżetowe posiadające w strukturze organizacyjnej ambulatorium, instytuty badawcze, fundacje i stowarzyszenia, których celem statutowym jest wykonywanie zadań w zakresie ochrony zdrowia oraz kościoły, kościelne osoby prawne lub związki wyznaniowe."
+                },
+                {
+                    "chunk_id": "udl_2026_c02",
+                    "section": "Art. 17 ust. 1",
+                    "page": 12,
+                    "text": "Podmiot leczniczy jest obowiązany spełniać następujące warunki: posiadać pomieszczenia lub urządzenia, odpowiadające wymaganiom określonym w art. 22 ustawy, używać wyrobów odpowiadających wymaganiom ustawy z dnia 7 kwietnia 2022 r. o wyrobach medycznych, zapewniać udzielanie świadczeń zdrowotnych wyłącznie przez osoby wykonujące zawód medyczny oraz spełniające wymagania zdrowotne, a także zawrzeć umowę ubezpieczenia odpowiedzialności cywilnej oraz dla podmiotów wykonujących działalność leczniczą w rodzaju stacjonarne i całodobowe świadczenia zdrowotne - ubezpieczenia z tytułu zdarzeń medycznych."
+                },
+                {
+                    "chunk_id": "udl_2026_c03",
+                    "section": "Art. 22 ust. 3",
+                    "page": 16,
+                    "text": "Minister właściwy do spraw zdrowia, po zasięgnięciu opinii Naczelnej Rady Lekarskiej, Naczelnej Rady Pielęgniarek i Położnych, Krajowej Rady Diagnostów Laboratoryjnych oraz Krajowej Rady Fizjoterapeutów, określa w drodze rozporządzenia szczegółowe wymagania, jakim powinny odpowiadać pomieszczenia i urządzenia podmiotu wykonującego działalność leczniczą, kierując się potrzebą zapewnienia bezpieczeństwa zdrowotnego pacjentów, a także rodzajem wykonywanej działalności i zakresem udzielanych świadczeń zdrowotnych."
+                },
+                {
+                    "chunk_id": "udl_2026_c04",
+                    "section": "Art. 46 ust. 2",
+                    "page": 31,
+                    "text": "Kierownikiem podmiotu leczniczego niebędącego przedsiębiorcą może być osoba posiadająca wykształcenie wyższe, posiadająca wiedzę i doświadczenie dające rękojmię prawidłowego wykonywania obowiązków kierownika, posiadająca co najmniej pięcioletni staż pracy na stanowisku kierowniczym albo ukończone studia podyplomowe na kierunku zarządzanie i co najmniej trzyletni staż pracy na stanowisku kierowniczym. Kierownik nie może być skazany prawomocnym wyrokiem za umyślne przestępstwo lub umyślne przestępstwo skarbowe."
+                }
+            ]
+        },
+        {
+            "doc_id": "ustawa_prawa_pacjenta_2024",
+            "doc_title": "Ustawa o prawach pacjenta i Rzeczniku Praw Pacjenta",
+            "doc_type": "ustawa",
+            "category": "regulacje",
+            "publisher": "Sejm RP",
+            "publication_date": "2024-07-01",
+            "version": "tekst jednolity 2024",
+            "tags": [
+                "prawa pacjenta",
+                "dokumentacja medyczna",
+                "zgoda",
+                "RODO"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "upp_c01",
+                    "section": "Art. 25",
+                    "page": 18,
+                    "text": "Dokumentacja medyczna zawiera co najmniej: oznaczenie pacjenta pozwalające na ustalenie jego tożsamości (nazwisko i imię, data urodzenia, oznaczenie płci, adres miejsca zamieszkania, numer PESEL), oznaczenie podmiotu udzielającego świadczeń zdrowotnych ze wskazaniem komórki organizacyjnej, opis stanu zdrowia pacjenta lub udzielonych mu świadczeń zdrowotnych, datę sporządzenia. Dokumentacja jest prowadzona w postaci elektronicznej."
+                },
+                {
+                    "chunk_id": "upp_c02",
+                    "section": "Art. 26 ust. 1",
+                    "page": 19,
+                    "text": "Podmiot udzielający świadczeń zdrowotnych udostępnia dokumentację medyczną pacjentowi lub jego przedstawicielowi ustawowemu, bądź osobie upoważnionej przez pacjenta. Po śmierci pacjenta dokumentacja medyczna jest udostępniana osobie upoważnionej przez pacjenta za życia lub osobie, która w chwili zgonu pacjenta była jego przedstawicielem ustawowym, a także osobie bliskiej."
+                },
+                {
+                    "chunk_id": "upp_c03",
+                    "section": "Art. 16",
+                    "page": 11,
+                    "text": "Pacjent ma prawo do wyrażenia zgody na udzielenie określonych świadczeń zdrowotnych lub odmowy takiej zgody, po uzyskaniu informacji w zakresie określonym w art. 9 ustawy. Zgoda musi być świadoma, dobrowolna i poprzedzona zrozumiałą informacją o stanie zdrowia, proponowanych metodach diagnostycznych i leczniczych oraz dających się przewidzieć następstwach ich zastosowania albo zaniechania."
+                }
+            ]
+        },
+        {
+            "doc_id": "rozp_mz_dokumentacja_2024",
+            "doc_title": "Rozporządzenie MZ w sprawie rodzajów, zakresu i wzorów dokumentacji medycznej oraz sposobu jej przetwarzania",
+            "doc_type": "rozporzadzenie",
+            "category": "regulacje",
+            "publisher": "Ministerstwo Zdrowia",
+            "publication_date": "2024-04-06",
+            "version": "1.0",
+            "tags": [
+                "dokumentacja medyczna",
+                "EDM",
+                "przetwarzanie danych"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "rmd_c01",
+                    "section": "§ 4",
+                    "page": 3,
+                    "text": "Dokumentacja medyczna jest prowadzona w postaci elektronicznej. Dokumentację medyczną prowadzoną w postaci elektronicznej uznaje się za zabezpieczoną jeżeli w sposób ciągły są spełnione łącznie następujące warunki: zapewniona jest jej dostępność wyłącznie dla osób uprawnionych, jest chroniona przed przypadkowym lub nieuprawnionym zniszczeniem, zastosowane są metody i środki ochrony, których skuteczność w czasie ich zastosowania jest powszechnie uznawana."
+                },
+                {
+                    "chunk_id": "rmd_c02",
+                    "section": "§ 8 ust. 2",
+                    "page": 6,
+                    "text": "Wpisu w dokumentacji medycznej dokonuje się niezwłocznie po udzieleniu świadczenia zdrowotnego, w sposób czytelny i w porządku chronologicznym. Każdy wpis w dokumentacji medycznej opatruje się oznaczeniem osoby dokonującej wpisu, datą i czasem jego dokonania. Wpis dokonany w dokumentacji nie może być z niej usunięty, a jeżeli został dokonany błędnie, skreśla się go i zamieszcza adnotację o przyczynie błędu oraz datę i oznaczenie osoby dokonującej adnotacji."
+                }
+            ]
+        },
+        {
+            "doc_id": "ustawa_ksc_nis2_2026",
+            "doc_title": "Ustawa o krajowym systemie cyberbezpieczeństwa (KSC/NIS2)",
+            "doc_type": "ustawa",
+            "category": "regulacje",
+            "publisher": "Sejm RP",
+            "publication_date": "2026-02-19",
+            "version": "1.0",
+            "tags": [
+                "cyberbezpieczeństwo",
+                "NIS2",
+                "incydenty",
+                "podmioty kluczowe",
+                "szpital"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "ksc_c01",
+                    "section": "Art. 8 ust. 1",
+                    "page": 7,
+                    "text": "Podmioty kluczowe i podmioty ważne w sektorze ochrony zdrowia, w tym szpitale, są obowiązane wdrożyć adekwatne i proporcjonalne środki techniczne i organizacyjne służące zarządzaniu ryzykiem dla bezpieczeństwa sieci i systemów informacyjnych, których używają w prowadzeniu swojej działalności. Środki te obejmują w szczególności: politykę analizy ryzyka i bezpieczeństwa systemów, obsługę incydentów, ciągłość działania, bezpieczeństwo łańcucha dostaw, bezpieczeństwo nabywania, rozwoju i utrzymania systemów."
+                },
+                {
+                    "chunk_id": "ksc_c02",
+                    "section": "Art. 22 ust. 1",
+                    "page": 18,
+                    "text": "Podmiot kluczowy lub podmiot ważny jest obowiązany do zgłoszenia istotnego incydentu do właściwego CSIRT bez zbędnej zwłoki, a w każdym przypadku w ciągu 24 godzin od momentu, gdy dowiedział się o incydencie, wczesnego ostrzeżenia. Pełne zgłoszenie incydentu, w tym ocenę incydentu oraz informacje o stosowanych lub planowanych środkach zaradczych, należy złożyć w ciągu 72 godzin od dowiedzenia się o incydencie."
+                },
+                {
+                    "chunk_id": "ksc_c03",
+                    "section": "Art. 36",
+                    "page": 31,
+                    "text": "Za niespełnienie wymagań ustawy organ właściwy może nałożyć na podmiot kluczowy w sektorze ochrony zdrowia karę pieniężną w wysokości do 10 000 000 euro lub do 2% całkowitego rocznego światowego obrotu z poprzedniego roku obrotowego, w zależności od tego, która kwota jest wyższa. Podmiot ważny może podlegać karze do 7 000 000 euro lub do 1,4% obrotu."
+                }
+            ]
+        },
+        {
+            "doc_id": "rodo_ochrona_zdrowia_uodo_2024",
+            "doc_title": "Wytyczne UODO dotyczące przetwarzania danych osobowych w sektorze ochrony zdrowia",
+            "doc_type": "wytyczne",
+            "category": "regulacje",
+            "publisher": "Urząd Ochrony Danych Osobowych",
+            "publication_date": "2024-09-15",
+            "version": "2.0",
+            "tags": [
+                "RODO",
+                "dane wrażliwe",
+                "pacjent",
+                "UODO",
+                "DPIA"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "uodo_c01",
+                    "section": "Rozdział 3",
+                    "page": 12,
+                    "text": "Dane dotyczące zdrowia stanowią szczególną kategorię danych osobowych w rozumieniu art. 9 RODO. Ich przetwarzanie jest co do zasady zakazane, a podmiot leczniczy może je przetwarzać wyłącznie na podstawie przesłanek z art. 9 ust. 2 RODO, najczęściej w celu zapewnienia opieki zdrowotnej lub zabezpieczenia społecznego. Każda operacja przetwarzania musi być udokumentowana w rejestrze czynności przetwarzania zgodnie z art. 30 RODO."
+                },
+                {
+                    "chunk_id": "uodo_c02",
+                    "section": "Rozdział 5",
+                    "page": 24,
+                    "text": "Podmiot leczniczy jest zobowiązany do przeprowadzenia oceny skutków dla ochrony danych (DPIA) zgodnie z art. 35 RODO przed wdrożeniem nowych systemów informatycznych przetwarzających dane medyczne na dużą skalę. DPIA powinna obejmować analizę proporcjonalności, ocenę ryzyka dla praw i wolności osób oraz środki zaradcze. W przypadku stwierdzenia wysokiego ryzyka rezydualnego wymagane są konsultacje z UODO przed rozpoczęciem przetwarzania."
+                }
+            ]
+        },
+        {
+            "doc_id": "zarzadzenie_prezes_nfz_jgp_2026",
+            "doc_title": "Zarządzenie Prezesa NFZ w sprawie określenia warunków zawierania i realizacji umów w rodzaju leczenie szpitalne (JGP 2026)",
+            "doc_type": "zarzadzenie",
+            "category": "finanse",
+            "publisher": "Narodowy Fundusz Zdrowia",
+            "publication_date": "2026-01-02",
+            "version": "1.0",
+            "tags": [
+                "NFZ",
+                "JGP",
+                "kontraktowanie",
+                "rozliczanie",
+                "leczenie szpitalne"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "nfz_jgp_c01",
+                    "section": "§ 2",
+                    "page": 4,
+                    "text": "Rozliczenie świadczenia w systemie Jednorodnych Grup Pacjentów (JGP) następuje na podstawie grupera JGP, który na podstawie rozpoznania głównego, procedur medycznych i wieku pacjenta przyporządkowuje hospitalizację do określonej grupy. Każda grupa JGP ma przypisaną wartość punktową oraz limit dni hospitalizacji (dolna i górna granica). Świadczeniodawca otrzymuje wynagrodzenie odpowiadające iloczynowi wartości punktowej grupy i ceny punktu określonej w umowie z NFZ."
+                },
+                {
+                    "chunk_id": "nfz_jgp_c02",
+                    "section": "§ 8",
+                    "page": 11,
+                    "text": "Hospitalizacje krótsze niż dolna granica długości pobytu dla danej grupy JGP są rozliczane z zastosowaniem współczynnika redukcji 0,5 wartości punktowej. Hospitalizacje przekraczające górną granicę długości pobytu mogą być rozliczone dodatkowo za każdy dzień powyżej limitu, zgodnie z taryfą dnia ponadlimitowego ogłoszoną przez AOTMiT, pod warunkiem udokumentowania zasadności medycznej przedłużonego pobytu."
+                },
+                {
+                    "chunk_id": "nfz_jgp_c03",
+                    "section": "§ 15",
+                    "page": 19,
+                    "text": "Świadczeniodawca jest obowiązany do prowadzenia ewidencji świadczeń w Systemie Informatycznym Monitorowania Profilaktyki (SIMP) oraz przekazywania komunikatów rozliczeniowych w formacie XML do NFZ w terminie do 10. dnia miesiąca następującego po miesiącu, w którym udzielono świadczenia. Opóźnienia w sprawozdawaniu skutkują wstrzymaniem wypłaty należności do momentu uzupełnienia braków."
+                }
+            ]
+        },
+        {
+            "doc_id": "aotmit_taryfikacja_2026",
+            "doc_title": "Obwieszczenie Prezesa AOTMiT w sprawie taryfy świadczeń gwarantowanych (2026)",
+            "doc_type": "obwieszczenie",
+            "category": "finanse",
+            "publisher": "AOTMiT",
+            "publication_date": "2026-01-30",
+            "version": "1.0",
+            "tags": [
+                "AOTMiT",
+                "taryfa",
+                "wycena",
+                "świadczenia gwarantowane"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "aot_c01",
+                    "section": "Rozdz. 2",
+                    "page": 5,
+                    "text": "Taryfa świadczenia opieki zdrowotnej jest ustalana przez Agencję Oceny Technologii Medycznych i Taryfikacji (AOTMiT) na podstawie analiz kosztowych prowadzonych w reprezentatywnej próbie świadczeniodawców. W skład kosztu jednostkowego świadczenia wchodzą: koszty osobowe personelu medycznego, koszty leków i materiałów medycznych, koszty pośrednie (amortyzacja, media, administracja), koszty utrzymania bloku diagnostycznego oraz narzut na zysk zakładowy."
+                },
+                {
+                    "chunk_id": "aot_c02",
+                    "section": "Rozdz. 4",
+                    "page": 12,
+                    "text": "Świadczeniodawcy uczestniczący w gromadzeniu danych kosztowych dla AOTMiT są obowiązani do przekazywania w cyklu rocznym szczegółowych zestawień kosztów hospitalizacji w wybranych grupach JGP. Dane muszą obejmować strukturę kosztów bezpośrednich i pośrednich, godzinową ewidencję czasu pracy personelu zaangażowanego w świadczenie oraz pełną ewidencję zużytych leków i materiałów medycznych z cenami zakupu netto."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_finanse_szpital_mz_2025",
+            "doc_title": "Wytyczne MZ dotyczące zarządzania finansami w podmiotach leczniczych",
+            "doc_type": "wytyczne",
+            "category": "finanse",
+            "publisher": "Ministerstwo Zdrowia",
+            "publication_date": "2025-11-12",
+            "version": "1.2",
+            "tags": [
+                "finanse",
+                "płynność",
+                "wskaźniki",
+                "controlling",
+                "budżet"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "wf_c01",
+                    "section": "Rozdział 2",
+                    "page": 8,
+                    "text": "Kluczowe wskaźniki finansowe rekomendowane do monitorowania w podmiotach leczniczych to: wskaźnik płynności bieżącej (current ratio), który powinien wynosić co najmniej 1,2; wskaźnik płynności szybkiej (quick ratio) na poziomie co najmniej 0,9; wskaźnik zadłużenia (debt-to-equity) nie przekraczający 1,5; wskaźnik rentowności operacyjnej (operating margin) dodatni w skali rocznej; cykl spływu należności poniżej 60 dni; cykl regulowania zobowiązań do 45 dni."
+                },
+                {
+                    "chunk_id": "wf_c02",
+                    "section": "Rozdział 4",
+                    "page": 17,
+                    "text": "Program naprawczy jest wymagany dla samodzielnego publicznego zakładu opieki zdrowotnej, który w sprawozdaniu finansowym za ostatni rok obrotowy wykazał stratę netto przekraczającą poziom zatrzymanego zysku z lat ubiegłych. Program naprawczy obejmuje analizę przyczyn straty, harmonogram działań restrukturyzacyjnych, prognozę finansową na minimum 3 lata oraz kamienie milowe podlegające monitorowaniu przez podmiot tworzący."
+                },
+                {
+                    "chunk_id": "wf_c03",
+                    "section": "Rozdział 5",
+                    "page": 22,
+                    "text": "Roczne sprawozdanie finansowe podmiotu leczniczego musi zawierać bilans, rachunek zysków i strat (w wariancie porównawczym lub kalkulacyjnym), zestawienie zmian w kapitale własnym, rachunek przepływów pieniężnych oraz informację dodatkową zgodnie z ustawą o rachunkowości. Sprawozdanie podlega badaniu przez biegłego rewidenta jeżeli podmiot przekroczył dwa z trzech progów: 2,5 mln euro sumy aktywów, 5 mln euro przychodów, 50 osób średniorocznego zatrudnienia."
+                }
+            ]
+        },
+        {
+            "doc_id": "podrecznik_kontraktowanie_2026",
+            "doc_title": "Podręcznik kontraktowania świadczeń z NFZ — wydanie 2026",
+            "doc_type": "podrecznik",
+            "category": "finanse",
+            "publisher": "CeZ",
+            "publication_date": "2026-02-01",
+            "version": "5.0",
+            "tags": [
+                "kontraktowanie",
+                "NFZ",
+                "umowy",
+                "negocjacje"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "pk_c01",
+                    "section": "Rozdział 3",
+                    "page": 14,
+                    "text": "Postępowanie konkursowe na zawarcie umowy z NFZ obejmuje następujące etapy: ogłoszenie postępowania w portalu świadczeniodawcy z określeniem przedmiotu zamówienia i kryteriów oceny ofert, składanie ofert przez świadczeniodawców w formie elektronicznej, weryfikacja warunków formalnych, ocena merytoryczna ofert według kryteriów ceny i jakości, ogłoszenie wyników, rozstrzygnięcie ewentualnych protestów, podpisanie umów ze świadczeniodawcami wyłonionymi w postępowaniu."
+                },
+                {
+                    "chunk_id": "pk_c02",
+                    "section": "Rozdział 6",
+                    "page": 28,
+                    "text": "Kryteria oceny ofert w postępowaniu konkursowym obejmują: cenę jednostkową świadczenia (waga 60%), jakość personelu medycznego mierzoną liczbą i kwalifikacjami zatrudnionych specjalistów (waga 20%), wyposażenie i infrastrukturę (waga 10%), dostępność czasową świadczeń, w tym dni i godziny przyjęć (waga 10%). Świadczeniodawcy posiadający akredytację Centrum Monitorowania Jakości w Ochronie Zdrowia (CMJ) otrzymują dodatkowe punkty preferencyjne."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_kpi_oddzial_2025",
+            "doc_title": "Wytyczne CMJ dotyczące wskaźników jakości i efektywności oddziału szpitalnego",
+            "doc_type": "wytyczne",
+            "category": "operacyjne",
+            "publisher": "Centrum Monitorowania Jakości w Ochronie Zdrowia",
+            "publication_date": "2025-06-30",
+            "version": "3.1",
+            "tags": [
+                "KPI",
+                "oddział",
+                "jakość",
+                "efektywność",
+                "wskaźniki"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "kpi_c01",
+                    "section": "Rozdział 2",
+                    "page": 6,
+                    "text": "Podstawowe wskaźniki efektywności (KPI) dla oddziału szpitalnego obejmują: wskaźnik wykorzystania łóżek (bed occupancy rate) — rekomendowany poziom 75-85%; średni czas pobytu (average length of stay) zgodny z normami dla profilu oddziału; wskaźnik obłożenia personelu (workload index) z uwzględnieniem skali NEMS lub NAS; wskaźnik readmisji w ciągu 30 dni — cel poniżej 8%; wskaźnik zakażeń szpitalnych (HAI rate) — cel poniżej 5% hospitalizacji."
+                },
+                {
+                    "chunk_id": "kpi_c02",
+                    "section": "Rozdział 4",
+                    "page": 13,
+                    "text": "Wskaźniki jakości klinicznej oddziału obejmują: śmiertelność szpitalną skorygowaną o ryzyko (risk-adjusted mortality), wskaźnik powikłań pooperacyjnych, wskaźnik upadków pacjentów na 1000 osobodni, wskaźnik odleżyn nabytych w trakcie hospitalizacji, wskaźnik niewłaściwego stosowania antybiotyków, wskaźnik zgodności z protokołami klinicznymi. Wszystkie wskaźniki powinny być raportowane miesięcznie, z analizą trendu kwartalnego i porównaniem do benchmarku krajowego."
+                },
+                {
+                    "chunk_id": "kpi_c03",
+                    "section": "Rozdział 6",
+                    "page": 21,
+                    "text": "Wskaźniki satysfakcji pacjenta są mierzone za pomocą ankiet PROMs (Patient Reported Outcome Measures) i PREMs (Patient Reported Experience Measures). Rekomenduje się stosowanie skali NPS (Net Promoter Score) z pytaniem o gotowość polecenia placówki rodzinie lub znajomym. Docelowy NPS dla szpitala wynosi powyżej 30. Ankiety powinny być przeprowadzane na próbie min. 10% wypisanych pacjentów w cyklu miesięcznym."
+                }
+            ]
+        },
+        {
+            "doc_id": "procedura_zarzadzanie_lozkami_2025",
+            "doc_title": "Procedura zarządzania łóżkami szpitalnymi i optymalizacji obłożenia",
+            "doc_type": "procedura",
+            "category": "operacyjne",
+            "publisher": "Centrum e-Zdrowia",
+            "publication_date": "2025-08-22",
+            "version": "2.0",
+            "tags": [
+                "łóżka",
+                "obłożenie",
+                "optymalizacja",
+                "logistyka"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "pzl_c01",
+                    "section": "Krok 3",
+                    "page": 7,
+                    "text": "Codzienna prognoza zapotrzebowania na łóżka jest budowana na podstawie: planowanych wypisów (lekarze prowadzący do godziny 8:00), planowanych przyjęć z listy oczekujących i izby przyjęć, wskaźnika historycznego nieplanowanych przyjęć w danym dniu tygodnia, alertów epidemiologicznych z systemu SOR-NET. Łóżka są klasyfikowane jako: zajęte, do wypisu, do dezynfekcji, gotowe, wyłączone z użytku. Status aktualizowany jest w czasie rzeczywistym w systemie HIS."
+                },
+                {
+                    "chunk_id": "pzl_c02",
+                    "section": "Krok 7",
+                    "page": 14,
+                    "text": "W przypadku przekroczenia 90% obłożenia oddziału aktywowana jest procedura buforowa: weryfikacja możliwości wcześniejszych wypisów pacjentów stabilnych do opieki ambulatoryjnej lub long-term care, uruchomienie łóżek rezerwowych na korytarzach (wyłącznie za zgodą Konsultanta Wojewódzkiego), przekierowanie nowych przyjęć do partnerskich szpitali w ramach umów koordynacji, wstrzymanie planowych przyjęć niepilnych. Decyzja podejmowana jest przez Dyrektora ds. Medycznych lub osobę przez niego upoważnioną."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_lean_szpital_2024",
+            "doc_title": "Wytyczne wdrażania metodologii Lean Management w podmiotach leczniczych",
+            "doc_type": "wytyczne",
+            "category": "operacyjne",
+            "publisher": "Ministerstwo Zdrowia",
+            "publication_date": "2024-12-01",
+            "version": "1.0",
+            "tags": [
+                "Lean",
+                "optymalizacja procesów",
+                "redukcja marnotrawstwa",
+                "value stream"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "lean_c01",
+                    "section": "Rozdział 2",
+                    "page": 9,
+                    "text": "Lean Management w podmiocie leczniczym koncentruje się na identyfikacji i eliminacji siedmiu kategorii marnotrawstwa (muda): nadprodukcja (np. zbędne badania diagnostyczne), oczekiwanie (kolejki pacjentów, oczekiwanie na wyniki), zbędny transport (przemieszczanie pacjentów i materiałów), zbędne przetwarzanie (powielanie dokumentacji), zapasy (nadmierne stany magazynowe leków), zbędne ruchy personelu, defekty (błędy medyczne i administracyjne). Analiza strumienia wartości (Value Stream Mapping) stanowi podstawowe narzędzie diagnostyczne."
+                },
+                {
+                    "chunk_id": "lean_c02",
+                    "section": "Rozdział 5",
+                    "page": 24,
+                    "text": "Standardowe narzędzia Lean stosowane w ochronie zdrowia obejmują: 5S (sortowanie, systematyka, sprzątanie, standaryzacja, samodyscyplina) w organizacji stanowisk pracy, Kanban w zarządzaniu zapasami magazynowymi, Kaizen jako filozofia ciągłego doskonalenia z udziałem pracowników, A3 Problem Solving w analizie incydentów, Visual Management w komunikacji statusu procesów na oddziałach. Wdrożenia Lean rekomenduje się rozpoczynać od jednego pilotażowego obszaru i skalować po udokumentowanych wynikach."
+                }
+            ]
+        },
+        {
+            "doc_id": "harmonogram_pracy_personel_2025",
+            "doc_title": "Procedura tworzenia harmonogramów pracy personelu medycznego",
+            "doc_type": "procedura",
+            "category": "operacyjne",
+            "publisher": "Centrum e-Zdrowia",
+            "publication_date": "2025-10-15",
+            "version": "1.3",
+            "tags": [
+                "harmonogram",
+                "personel",
+                "dyżury",
+                "norma czasu pracy"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "hp_c01",
+                    "section": "Rozdz. 2",
+                    "page": 5,
+                    "text": "Czas pracy pracowników podmiotu leczniczego wynosi 7 godzin 35 minut na dobę i 37 godzin 55 minut na tydzień w 3-miesięcznym okresie rozliczeniowym. Pracownicy zatrudnieni w komórkach radiologii zabiegowej, medycyny nuklearnej i radioterapii mają skrócony czas pracy do 5 godzin na dobę. Lekarze pełniący dyżury medyczne mogą pracować w wymiarze przekraczającym przeciętnie 48 godzin na tydzień, pod warunkiem wyrażenia pisemnej zgody (klauzula opt-out)."
+                },
+                {
+                    "chunk_id": "hp_c02",
+                    "section": "Rozdz. 4",
+                    "page": 11,
+                    "text": "Ekwiwalent czasu pracy lekarza dyżurującego oblicza się następująco: każda godzina dyżuru medycznego jest wliczana do czasu pracy w pełnym wymiarze 1:1. Za czas dyżuru medycznego przekraczający normy czasu pracy lekarzowi przysługuje wynagrodzenie z dodatkiem 50% lub 100% (dyżur w niedzielę, święto, porze nocnej). Po zakończeniu dyżuru medycznego pracownikowi przysługuje co najmniej 11-godzinny okres odpoczynku."
+                }
+            ]
+        },
+        {
+            "doc_id": "plan_kryzysowy_szpital_2025",
+            "doc_title": "Plan zarządzania kryzysowego w podmiocie leczniczym — wzorzec",
+            "doc_type": "wytyczne",
+            "category": "kryzysowe",
+            "publisher": "Centrum Operacyjne MZ",
+            "publication_date": "2025-09-01",
+            "version": "2.1",
+            "tags": [
+                "kryzys",
+                "epidemia",
+                "katastrofa",
+                "MCI",
+                "BCP"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "pks_c01",
+                    "section": "Rozdział 3",
+                    "page": 11,
+                    "text": "Plan zarządzania kryzysowego szpitala definiuje 4 poziomy alarmowe: ZIELONY (działanie standardowe), ŻÓŁTY (wzmożona czujność, niewielkie odchylenia wskaźników), POMARAŃCZOWY (sytuacja kryzysowa w jednym obszarze, np. przekroczenie 90% obłożenia jednego oddziału), CZERWONY (kryzys ogólnoszpitalny, np. masowy napływ poszkodowanych MCI, awaria krytycznej infrastruktury, alarm epidemiologiczny). Każdy poziom uruchamia odpowiednie procedury i skład sztabu kryzysowego."
+                },
+                {
+                    "chunk_id": "pks_c02",
+                    "section": "Rozdział 5",
+                    "page": 19,
+                    "text": "Postępowanie w przypadku nagłego wzrostu hospitalizacji (alert poziom POMARAŃCZOWY) obejmuje: aktywację sztabu kryzysowego w składzie Dyrektor ds. Medycznych, Główna Pielęgniarka, Kierownik SOR, Kierownik Laboratorium, Kierownik Apteki, Specjalista ds. epidemiologii; uruchomienie procedury triage zaawansowanego w SOR; mobilizację personelu rezerwowego z list pogotowia kadrowego; aktywację umów koordynacji z partnerskimi szpitalami; powiadomienie Wojewódzkiego Centrum Zarządzania Kryzysowego."
+                },
+                {
+                    "chunk_id": "pks_c03",
+                    "section": "Rozdział 7",
+                    "page": 28,
+                    "text": "Plan ciągłości działania (Business Continuity Plan, BCP) szpitala obejmuje scenariusze awarii krytycznych: awaria zasilania energetycznego (procedura przełączenia na agregaty z testem comiesięcznym), awaria systemu HIS/EDM (procedura pracy z dokumentacją papierową zastępczą), awaria sieci wodno-kanalizacyjnej, awaria systemu gazów medycznych, awaria klimatyzacji bloku operacyjnego, cyberatak (procedura izolacji systemów zgodnie z planem reagowania CSIRT)."
+                }
+            ]
+        },
+        {
+            "doc_id": "procedura_zdarzenia_niepozadane_2024",
+            "doc_title": "Procedura zgłaszania i analizy zdarzeń niepożądanych w opiece zdrowotnej",
+            "doc_type": "procedura",
+            "category": "kryzysowe",
+            "publisher": "Centrum Monitorowania Jakości",
+            "publication_date": "2024-11-20",
+            "version": "4.0",
+            "tags": [
+                "zdarzenie niepożądane",
+                "incydent",
+                "analiza",
+                "RCA",
+                "kultura bezpieczeństwa"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "zn_c01",
+                    "section": "Rozdz. 2",
+                    "page": 6,
+                    "text": "Zdarzenie niepożądane (ZN) to każde niezamierzone zdarzenie związane z udzielaniem świadczeń zdrowotnych, które spowodowało lub mogło spowodować szkodę u pacjenta. Klasyfikacja obejmuje: incydent (zdarzenie bez szkody), zdarzenie niepożądane lekkie (przejściowa szkoda bez konieczności interwencji), umiarkowane (wymagająca interwencji medycznej), ciężkie (trwała szkoda lub przedłużenie hospitalizacji), zdarzenie sentinelowe (śmierć lub poważna trwała szkoda). Czas zgłoszenia: do 24 godzin od ujawnienia."
+                },
+                {
+                    "chunk_id": "zn_c02",
+                    "section": "Rozdz. 5",
+                    "page": 18,
+                    "text": "Analiza przyczyn źródłowych (Root Cause Analysis, RCA) zdarzeń sentinelowych obejmuje: zwołanie zespołu RCA w terminie 5 dni roboczych, rekonstrukcję chronologii zdarzeń, identyfikację bezpośrednich i pośrednich przyczyn z zastosowaniem techniki 5xDlaczego lub Diagramu Ishikawy, opracowanie planu działań naprawczych z odpowiedzialnymi i terminami, raport końcowy w terminie 30 dni z prezentacją Dyrektorowi ds. Medycznych. Filozofia analizy opiera się na podejściu just culture — bez obwiniania jednostek przy systemowych przyczynach."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_komunikacja_kryzys_2025",
+            "doc_title": "Wytyczne komunikacji kryzysowej w sytuacjach trudnych z pacjentem i rodziną",
+            "doc_type": "wytyczne",
+            "category": "kryzysowe",
+            "publisher": "Polskie Towarzystwo Medycyny Paliatywnej",
+            "publication_date": "2025-04-18",
+            "version": "1.1",
+            "tags": [
+                "komunikacja",
+                "konflikt",
+                "trudna rozmowa",
+                "rodzina pacjenta"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "kk_c01",
+                    "section": "Rozdział 3",
+                    "page": 12,
+                    "text": "Komunikacja z pacjentem w sytuacji konfliktowej powinna opierać się na zasadach aktywnego słuchania, walidacji emocji i empatycznej obecności. Rekomendowany model SPIKES (Setting, Perception, Invitation, Knowledge, Emotions, Strategy) jest stosowany przy przekazywaniu trudnych informacji. Kluczowe techniki obejmują: parafrazowanie wypowiedzi pacjenta dla potwierdzenia zrozumienia, otwarte pytania zamiast zamkniętych, milczenie jako narzędzie pozwalające pacjentowi na refleksję, unikanie obronnej postawy i przeproszenia za zaistniałą sytuację bez przyznawania winy."
+                },
+                {
+                    "chunk_id": "kk_c02",
+                    "section": "Rozdział 6",
+                    "page": 24,
+                    "text": "Rozmowa z rodziną pacjenta w sytuacji kryzysowej powinna odbywać się w prywatnym pomieszczeniu, w pozycji siedzącej, bez bariery biurka między rozmówcami. Personel medyczny powinien przedstawić się pełnym imieniem, nazwiskiem i funkcją, krótko podsumować dotychczasowy przebieg leczenia, przekazać kluczową informację jednym jasnym zdaniem, następnie zatrzymać się na 30-60 sekund w milczeniu pozwalając rodzinie zareagować, a dopiero potem udzielać dalszych wyjaśnień dostosowanych do reakcji emocjonalnej rodziny."
+                }
+            ]
+        },
+        {
+            "doc_id": "wymagania_dyrektor_szpitala_2024",
+            "doc_title": "Wymagania kwalifikacyjne dla kierownika podmiotu leczniczego",
+            "doc_type": "rozporzadzenie",
+            "category": "hr",
+            "publisher": "Ministerstwo Zdrowia",
+            "publication_date": "2024-05-30",
+            "version": "1.0",
+            "tags": [
+                "dyrektor",
+                "kierownik",
+                "kwalifikacje",
+                "MBA",
+                "doświadczenie"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "wd_c01",
+                    "section": "§ 2",
+                    "page": 2,
+                    "text": "Kierownik samodzielnego publicznego zakładu opieki zdrowotnej musi spełniać łącznie następujące wymagania: posiadać wykształcenie wyższe magisterskie, posiadać co najmniej 5-letni staż pracy, w tym co najmniej 3-letni staż pracy na stanowisku kierowniczym, posiadać wiedzę i doświadczenie w zakresie zarządzania w ochronie zdrowia (potwierdzone studiami podyplomowymi MBA, MPH, EMBA lub kierunkowymi z zakresu zarządzania w ochronie zdrowia), nie być prawomocnie skazanym za przestępstwo umyślne."
+                },
+                {
+                    "chunk_id": "wd_c02",
+                    "section": "§ 5",
+                    "page": 4,
+                    "text": "Postępowanie konkursowe na stanowisko kierownika podmiotu leczniczego prowadzi komisja konkursowa powołana przez podmiot tworzący w składzie nie mniejszym niż 5 osób. Ogłoszenie konkursu publikowane jest w prasie ogólnopolskiej i Biuletynie Informacji Publicznej z minimum 30-dniowym terminem składania ofert. Kandydaci przedkładają: życiorys zawodowy, koncepcję pracy na stanowisku kierownika, kopię dyplomu, świadectwa pracy, oświadczenie o niekaralności."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_wynagrodzenia_2026",
+            "doc_title": "Wytyczne MZ w sprawie zasad wynagradzania personelu medycznego w 2026 r.",
+            "doc_type": "wytyczne",
+            "category": "hr",
+            "publisher": "Ministerstwo Zdrowia",
+            "publication_date": "2026-03-15",
+            "version": "1.0",
+            "tags": [
+                "wynagrodzenia",
+                "płace minimalne",
+                "lekarz",
+                "pielęgniarka",
+                "współczynniki"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "ww_c01",
+                    "section": "Rozdz. 2",
+                    "page": 7,
+                    "text": "Wynagrodzenie zasadnicze pracowników medycznych jest ustalane w oparciu o iloczyn kwoty bazowej i współczynnika pracy dla poszczególnych grup zawodowych. W 2026 r. kwota bazowa wynosi 8 210 zł brutto. Współczynniki pracy wynoszą: lekarz specjalista 1,45; lekarz bez specjalizacji 1,29; pielęgniarka z tytułem magistra i specjalizacją 1,29; pielęgniarka z tytułem magistra 1,13; pielęgniarka z licencjatem i specjalizacją 1,02; ratownik medyczny 1,02; sanitariusz szpitalny 0,86."
+                },
+                {
+                    "chunk_id": "ww_c02",
+                    "section": "Rozdz. 4",
+                    "page": 14,
+                    "text": "Dodatki do wynagrodzenia zasadniczego personelu medycznego obejmują: dodatek za wysługę lat (do 20%), dodatek za pracę w warunkach szkodliwych (do 30%), dodatek funkcyjny (dla osób na stanowiskach kierowniczych, 10-50%), dodatek za pracę w porze nocnej (20% stawki godzinowej), wynagrodzenie za pracę w niedzielę i święta (200% stawki dziennej), nagrodę roczną (do 100% wynagrodzenia miesięcznego), dodatek motywacyjny zależny od ocen okresowych."
+                }
+            ]
+        },
+        {
+            "doc_id": "podrecznik_rekrutacja_medyczna_2025",
+            "doc_title": "Podręcznik rekrutacji i utrzymania kadr medycznych w podmiocie leczniczym",
+            "doc_type": "podrecznik",
+            "category": "hr",
+            "publisher": "Centrum e-Zdrowia",
+            "publication_date": "2025-07-20",
+            "version": "2.0",
+            "tags": [
+                "rekrutacja",
+                "retencja",
+                "kadry",
+                "deficyt"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "pr_c01",
+                    "section": "Rozdz. 3",
+                    "page": 11,
+                    "text": "Strategia rekrutacji kadr medycznych w sytuacji deficytu specjalistów obejmuje: aktywne pozyskiwanie rezydentów już od 3-4 roku specjalizacji poprzez współpracę z uczelniami medycznymi, oferty stypendialne i mentoring; rekrutację międzynarodową lekarzy z UE oraz krajów trzecich po nostryfikacji dyplomów; programy powrotów lekarzy z zagranicy; współpracę z lekarzami emerytami w niepełnym wymiarze czasu pracy; outsourcing wybranych usług specjalistycznych przez konsylia online."
+                },
+                {
+                    "chunk_id": "pr_c02",
+                    "section": "Rozdz. 6",
+                    "page": 25,
+                    "text": "Czynniki retencji personelu medycznego oparte na badaniach satysfakcji pracowniczej w polskich szpitalach obejmują: konkurencyjne wynagrodzenie zasadnicze i przejrzysty system dodatków (waga 35%), możliwości rozwoju zawodowego — finansowanie specjalizacji, szkoleń, konferencji (waga 22%), kultura organizacyjna i jakość zarządzania bezpośredniego przełożonego (waga 18%), warunki pracy — wyposażenie, infrastruktura, dostępność sprzętu (waga 15%), elastyczność grafiku i work-life balance (waga 10%)."
+                }
+            ]
+        },
+        {
+            "doc_id": "wytyczne_szkolenia_kadra_2025",
+            "doc_title": "Ramowy program szkoleń dla kadry zarządzającej w ochronie zdrowia",
+            "doc_type": "wytyczne",
+            "category": "hr",
+            "publisher": "Centrum Medyczne Kształcenia Podyplomowego",
+            "publication_date": "2025-12-10",
+            "version": "1.5",
+            "tags": [
+                "szkolenia",
+                "kompetencje",
+                "rozwój",
+                "zarządzanie zmianą"
+            ],
+            "language": "pl",
+            "source_url": "",
+            "chunks": [
+                {
+                    "chunk_id": "ws_c01",
+                    "section": "Moduł 1",
+                    "page": 8,
+                    "text": "Podstawowe kompetencje kadry zarządzającej w ochronie zdrowia obejmują pięć obszarów: zarządzanie strategiczne (formułowanie misji, wizji i strategii, analiza SWOT, balanced scorecard), zarządzanie finansami (budżetowanie, analiza wskaźnikowa, controlling, źródła finansowania), zarządzanie operacyjne (lean, six sigma, optymalizacja procesów), zarządzanie zasobami ludzkimi (rekrutacja, motywowanie, ocenianie, rozwój), zarządzanie zmianą i komunikacja (model Kottera, zarządzanie konfliktem, negocjacje)."
+                },
+                {
+                    "chunk_id": "ws_c02",
+                    "section": "Moduł 4",
+                    "page": 22,
+                    "text": "Szkolenia w zakresie zarządzania kryzysowego dla kadry kierowniczej obejmują: symulacje sytuacji kryzysowych (epidemia, masowy napływ poszkodowanych, awaria krytyczna), warsztaty komunikacji kryzysowej z mediami i opinią publiczną, ćwiczenia decyzyjne w warunkach niepełnej informacji, work-shadowing z doświadczonymi liderami kryzysowymi, debriefing po realnych zdarzeniach kryzysowych z wykorzystaniem metodyki After Action Review (AAR)."
+                }
+            ]
+        }
+    ]
+}

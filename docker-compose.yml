@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: pei_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: always
+
+  embedding:
+    build:
+      context: ./embedding
+      dockerfile: Dockerfile
+    container_name: pei_embedding
+    ports:
+      - "8081:8081"
+    restart: always
+
+volumes:
+  qdrant_data:

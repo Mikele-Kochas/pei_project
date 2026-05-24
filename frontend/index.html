@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asystent AI PEI — System Informacyjny</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom styling -->
+    <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- AI Act Transparency Banner -->
+        <div class="transparency-banner" id="transparencyBanner">
+            <div class="banner-content">
+                <span class="banner-badge"><i class="fa-solid fa-circle-info"></i> Transparentność AI (AI Act)</span>
+                <span class="banner-text">
+                    Rozmawiasz z asystentem AI opartym na modelu <strong>Bielik-11B-v3.0-Instruct</strong>.
+                    Odpowiedzi są generowane automatycznie. Twoje interakcje są logowane w celach audytowych.
+                </span>
+            </div>
+            <button class="banner-close" onclick="closeBanner()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Asystent AI PEI</h1>
+                    <span class="logo-sub">Komponent KA-07 (hatbot + RAG)</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <!-- Developer Mode Toggle -->
+                <div class="dev-toggle-container">
+                    <span class="toggle-label"><i class="fa-solid fa-code"></i> Tryb deweloperski</span>
+                    <label class="switch">
+                        <input type="checkbox" id="devModeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </div>
+
+                <!-- Download Audit Button -->
+                <button id="downloadAuditBtn" class="btn btn-secondary" title="Pobierz dziennik audytu (JSONL)">
+                    <i class="fa-solid fa-download"></i> <span>Pobierz audyt</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="app-main">
+            <!-- Chat Session Section -->
+            <section class="chat-section">
+                <div class="chat-messages" id="chatMessages">
+                    <!-- Welcome message -->
+                    <div class="message assistant-message message-fade-in">
+                        <div class="message-avatar">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="message-bubble-wrapper">
+                            <div class="message-bubble">
+                                <p>Dzień dobry! Jestem asystentem AI dla Platformy Edukacyjno-Informacyjnej sektora
+                                    ochrony zdrowia w Polsce.</p>
+                                <p>Mogę odpowiedzieć na Twoje pytania dotyczące regulacji prawnych, finansowania (np.
+                                    JGP), operacji szpitalnych, procedur kryzysowych czy zarządzania zasobami ludzkimi
+                                    (HR). O co chciałbyś zapytać?</p>
+                            </div>
+                            <div class="message-time">Przed chwilą</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Input Box -->
+                <div class="chat-input-area">
+                    <form id="chatForm" class="chat-form">
+                        <input type="text" id="userInput"
+                            placeholder="Wpisz pytanie (np. rozliczanie JGP, wymogi dla podmiotów leczniczych)..."
+                            autocomplete="off" required>
+                        <button type="submit" id="sendBtn" class="btn btn-primary">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Sidebar / Details Panel -->
+            <aside class="details-panel" id="detailsPanel">
+                <!-- Header of Details -->
+                <div class="panel-header">
+                    <h2><i class="fa-solid fa-quote-right"></i> Źródła i metryki</h2>
+                </div>
+
+                <!-- Content of Details -->
+                <div class="panel-content">
+                    <!-- Metrics Section (Visible in Dev Mode) -->
+                    <div class="dev-metrics-card hidden" id="devMetricsCard">
+                        <h3><i class="fa-solid fa-gauge-high"></i> Metryki RAG</h3>
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-title">Całkowity czas</span>
+                                <span class="metric-value" id="metricTotalTime">-</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-title">Wyszukiwanie</span>
+                                <span class="metric-value" id="metricRetrievalTime">-</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-title">Generowanie</span>
+                                <span class="metric-value" id="metricLlmTime">-</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-title">Tokeny promptu</span>
+                                <span class="metric-value" id="metricPromptTokens">-</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-title">Tokeny odp.</span>
+                                <span class="metric-value" id="metricCompletionTokens">-</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-title">Model</span>
+                                <span class="metric-value font-mono" id="metricModelName">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sources List -->
+                    <div class="sources-container">
+                        <h3><i class="fa-solid fa-book-open"></i> Powiązane dokumenty</h3>
+                        <div class="sources-list" id="sourcesList">
+                            <div class="no-sources-message">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <p>Zadaj pytanie, aby zobaczyć źródła wykorzystane do wygenerowania odpowiedzi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+# Środowisko i konfiguracja
+.env
+venv/
+.venv/
+env/
+
+# Dane i logi audytowe
+data/
+*.log
+
+# Cache Pythona
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Pliki tymczasowe IDE i systemowe
+.idea/
+.vscode/
+.gemini/
+.DS_Store
+Thumbs.db
+
+# Pliki tymczasowe wdrożenia
+*.zip
+*.tar.gz
