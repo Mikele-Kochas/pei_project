@@ -83,6 +83,97 @@ def authenticate_user(credentials: HTTPBasicCredentials = Depends(security)):
         )
     return credentials.username
 
+# Conversation memory (in-memory, per session)
+MAX_HISTORY_TURNS = 5
+SESSION_TTL_SECONDS = 1800  # 30 minutes
+MAX_SESSIONS = 100
+
+# {session_id: {"turns": [{"query": ..., "answer": ...}, ...], "last_active": timestamp}}
+conversation_store: Dict[str, Dict[str, Any]] = {}
+
+def cleanup_old_sessions():
+    """Remove sessions that have been inactive for longer than SESSION_TTL_SECONDS."""
+    now = time.time()
+    expired = [sid for sid, data in conversation_store.items()
+               if now - data["last_active"] > SESSION_TTL_SECONDS]
+    for sid in expired:
+        del conversation_store[sid]
+    # If still too many sessions, remove the oldest ones
+    if len(conversation_store) > MAX_SESSIONS:
+        sorted_sessions = sorted(conversation_store.items(), key=lambda x: x[1]["last_active"])
+        for sid, _ in sorted_sessions[:len(conversation_store) - MAX_SESSIONS]:
+            del conversation_store[sid]
+
+def get_conversation_history(session_id: str) -> List[Dict[str, str]]:
+    """Retrieve conversation history for a given session."""
+    if session_id in conversation_store:
+        conversation_store[session_id]["last_active"] = time.time()
+        return conversation_store[session_id]["turns"]
+    return []
+
+def store_conversation_turn(session_id: str, query: str, answer: str):
+    """Store a new conversation turn for a given session."""
+    if session_id not in conversation_store:
+        conversation_store[session_id] = {"turns": [], "last_active": time.time()}
+    conversation_store[session_id]["last_active"] = time.time()
+    conversation_store[session_id]["turns"].append({"query": query, "answer": answer})
+    # Keep only last N turns
+    if len(conversation_store[session_id]["turns"]) > MAX_HISTORY_TURNS:
+        conversation_store[session_id]["turns"] = conversation_store[session_id]["turns"][-MAX_HISTORY_TURNS:]
+
+def extract_llm_text(llm_output: Any) -> tuple:
+    """Extract answer text, prompt tokens, and completion tokens from LLM output."""
+    if isinstance(llm_output, list) and len(llm_output) > 0:
+        llm_output = llm_output[0]
+    choices = llm_output.get("choices", []) if isinstance(llm_output, dict) else []
+    tokens_text = ""
+    if choices:
+        tokens = choices[0].get("tokens", [])
+        if tokens:
+            tokens_text = tokens[0]
+    usage = llm_output.get("usage", {}) if isinstance(llm_output, dict) else {}
+    tokens_prompt = usage.get("input", 0)
+    tokens_completion = usage.get("output", 0)
+    return tokens_text.strip(), tokens_prompt, tokens_completion
+
+def rewrite_query_with_context(query: str, history: List[Dict[str, str]]) -> str:
+    """Use LLM to rewrite a follow-up query into a standalone question using conversation history."""
+    if not history:
+        return query
+
+    history_lines = []
+    for turn in history[-3:]:  # Use last 3 turns max for rewrite to keep it short
+        history_lines.append(f"Użytkownik: {turn['query']}")
+        # Truncate long answers to save tokens
+        answer_short = turn["answer"][:200] + "..." if len(turn["answer"]) > 200 else turn["answer"]
+        history_lines.append(f"Asystent: {answer_short}")
+    history_str = "\n".join(history_lines)
+
+    rewrite_prompt = (
+        "<|im_start|>system\n"
+        "Jesteś pomocnikiem, którego jedynym zadaniem jest przeformułowanie pytania użytkownika. "
+        "Na podstawie historii rozmowy i najnowszego pytania, przeformułuj pytanie tak, aby było "
+        "w pełni zrozumiałe BEZ kontekstu rozmowy. Zwróć TYLKO przeformułowane pytanie po polsku, "
+        "bez żadnych dodatkowych komentarzy ani wyjaśnień.<|im_end|>\n"
+        f"<|im_start|>user\nHistoria rozmowy:\n{history_str}\n\n"
+        f"Najnowsze pytanie użytkownika: {query}\n\n"
+        f"Przeformułowane pytanie:<|im_end|>\n"
+        "<|im_start|>assistant\n"
+    )
+
+    try:
+        llm_output = call_runpod_llm(rewrite_prompt)
+        rewritten, _, _ = extract_llm_text(llm_output)
+        if rewritten and len(rewritten) > 5:
+            print(f"Query rewrite: '{query}' -> '{rewritten}'")
+            return rewritten
+        else:
+            print(f"Query rewrite returned empty/short result, using original query.")
+            return query
+    except Exception as e:
+        print(f"Query rewrite failed: {e}. Using original query.")
+        return query
+
 # Pydantic schemas
 class ChatFilter(BaseModel):
     category: Optional[str] = None
@@ -319,9 +410,25 @@ def chat_endpoint(request: ChatRequest, username: str = Depends(authenticate_use
     start_time = time.time()
     interaction_uid = str(uuid.uuid4())
     
-    # 1. Embed query
+    # Cleanup old sessions periodically
+    cleanup_old_sessions()
+    
+    # 0. Get conversation history and rewrite query if needed
+    history = get_conversation_history(request.session_id)
+    
+    if history:
+        # Follow-up question — rewrite it to be standalone
+        rewrite_start = time.time()
+        search_query = rewrite_query_with_context(request.query, history)
+        rewrite_time_ms = int((time.time() - rewrite_start) * 1000)
+        print(f"Query rewrite took {rewrite_time_ms}ms")
+    else:
+        # First question in session — use as-is
+        search_query = request.query
+    
+    # 1. Embed query (using rewritten query for better retrieval)
     retrieval_start = time.time()
-    query_vector = get_query_embedding(request.query)
+    query_vector = get_query_embedding(search_query)
     
     # 2. Search Qdrant
     search_results = search_qdrant(query_vector, request.filters, request.top_k)
@@ -332,6 +439,9 @@ def chat_endpoint(request: ChatRequest, username: str = Depends(authenticate_use
         answer = "Nie znajduję w dostępnej bazie wiedzy informacji pozwalających odpowiedzieć na to pytanie."
         sources = []
         latency_ms = int((time.time() - start_time) * 1000)
+        
+        # Store turn even for "I don't know" answers
+        store_conversation_turn(request.session_id, request.query, answer)
         
         # Log to audit file
         write_audit_log(
@@ -403,12 +513,19 @@ def chat_endpoint(request: ChatRequest, username: str = Depends(authenticate_use
         f"Kontekst z bazy wiedzy:\n{context_str}"
     )
     
-    # ChatML Template for Bielik-11B-v3.0-Instruct
-    prompt = (
-        f"<|im_start|>system\n{system_prompt}<|im_end|>\n"
-        f"<|im_start|>user\nPytanie: {request.query}<|im_end|>\n"
-        f"<|im_start|>assistant\n"
-    )
+    # Build ChatML prompt with conversation history
+    prompt = f"<|im_start|>system\n{system_prompt}<|im_end|>\n"
+    
+    # Include previous conversation turns for coherence
+    for turn in history[-3:]:  # Last 3 turns to stay within context window
+        prompt += f"<|im_start|>user\nPytanie: {turn['query']}<|im_end|>\n"
+        # Truncate long previous answers to save context space
+        prev_answer = turn["answer"][:300] + "..." if len(turn["answer"]) > 300 else turn["answer"]
+        prompt += f"<|im_start|>assistant\n{prev_answer}<|im_end|>\n"
+    
+    # Current question (always use original query, not the rewritten one)
+    prompt += f"<|im_start|>user\nPytanie: {request.query}<|im_end|>\n"
+    prompt += "<|im_start|>assistant\n"
     
     # 4. Call Bielik via RunPod
     llm_start = time.time()
@@ -416,24 +533,12 @@ def chat_endpoint(request: ChatRequest, username: str = Depends(authenticate_use
     llm_time_ms = int((time.time() - llm_start) * 1000)
     
     # Extract output text and usage
-    if isinstance(llm_output, list) and len(llm_output) > 0:
-        llm_output = llm_output[0]
-        
-    choices = llm_output.get("choices", []) if isinstance(llm_output, dict) else []
-    tokens_text = ""
-    if choices:
-        tokens = choices[0].get("tokens", [])
-        if tokens:
-            tokens_text = tokens[0]
-            
-    usage = llm_output.get("usage", {}) if isinstance(llm_output, dict) else {}
-    tokens_prompt = usage.get("input", 0)
-    tokens_completion = usage.get("output", 0)
+    answer, tokens_prompt, tokens_completion = extract_llm_text(llm_output)
     
-    # Cleanup response text
-    answer = tokens_text.strip()
+    # 5. Store conversation turn
+    store_conversation_turn(request.session_id, request.query, answer)
     
-    # 5. Save interaction to audit log
+    # 6. Save interaction to audit log
     latency_ms = int((time.time() - start_time) * 1000)
     audit_sources = [s.model_dump() for s in sources_list]
     
