@@ -3,7 +3,7 @@ FROM python:3.11-slim
 WORKDIR /app
 
 # Install dependencies (sentence-transformers + PyTorch CPU index to minimize image size)
-RUN pip install --no-cache-dir fastapi uvicorn sentence-transformers --extra-index-url https://download.pytorch.org/whl/cpu
+RUN pip install --no-cache-dir "numpy<2.0.0" fastapi uvicorn sentence-transformers --extra-index-url https://download.pytorch.org/whl/cpu
 
 # Pre-download/cache the BAAI/bge-m3 model so it is baked into the image.
 # This prevents downloading it during runtime.
