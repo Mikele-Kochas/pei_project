@@ -5,12 +5,14 @@ import hashlib
 import time
 import urllib.request
 import urllib.error
+import secrets
 from datetime import datetime, timezone
 from typing import List, Optional, Dict, Any
-from fastapi import FastAPI, HTTPException, Query, BackgroundTasks
+from fastapi import FastAPI, HTTPException, Query, BackgroundTasks, Depends, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import BaseModel, Field
 
 # App initialization
@@ -55,6 +57,31 @@ AUDIT_LOG_PATH = ENV.get("AUDIT_LOG_PATH", "./data/audit/interactions.jsonl")
 
 # Ensure audit log directory exists
 os.makedirs(os.path.dirname(AUDIT_LOG_PATH), exist_ok=True)
+
+# Basic Auth setup
+security = HTTPBasic()
+
+AUTH_USER = ENV.get("APP_USERNAME", "admin")
+AUTH_PASS = ENV.get("APP_PASSWORD", "pei2026")
+
+def authenticate_user(credentials: HTTPBasicCredentials = Depends(security)):
+    current_username_bytes = credentials.username.encode("utf8")
+    correct_username_bytes = AUTH_USER.encode("utf8")
+    is_correct_username = secrets.compare_digest(
+        current_username_bytes, correct_username_bytes
+    )
+    current_password_bytes = credentials.password.encode("utf8")
+    correct_password_bytes = AUTH_PASS.encode("utf8")
+    is_correct_password = secrets.compare_digest(
+        current_password_bytes, correct_password_bytes
+    )
+    if not (is_correct_username and is_correct_password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Błędny login lub hasło",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
 
 # Pydantic schemas
 class ChatFilter(BaseModel):
@@ -288,7 +315,7 @@ def write_audit_log(
 
 # Endpoints
 @app.post("/chat", response_model=ChatResponse)
-def chat_endpoint(request: ChatRequest):
+def chat_endpoint(request: ChatRequest, username: str = Depends(authenticate_user)):
     start_time = time.time()
     interaction_uid = str(uuid.uuid4())
     
@@ -439,7 +466,7 @@ def chat_endpoint(request: ChatRequest):
     )
 
 @app.get("/admin/audit/download")
-def download_audit_log():
+def download_audit_log(username: str = Depends(authenticate_user)):
     if not os.path.exists(AUDIT_LOG_PATH):
         raise HTTPException(status_code=404, detail="Plik audytu nie został jeszcze utworzony.")
     return FileResponse(
@@ -493,7 +520,7 @@ def health_check():
     return health_status
 
 @app.post("/admin/ingest")
-def ingest_document(doc: DocumentIngest, background_tasks: BackgroundTasks):
+def ingest_document(doc: DocumentIngest, background_tasks: BackgroundTasks, username: str = Depends(authenticate_user)):
     # This endpoint allows direct injection of single chunks to Qdrant
     # 1. Generate embedding for the chunk text
     vector = get_query_embedding(doc.text)
@@ -538,7 +565,7 @@ def ingest_document(doc: DocumentIngest, background_tasks: BackgroundTasks):
 frontend_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "frontend")
 
 @app.get("/")
-def read_index():
+def read_index(username: str = Depends(authenticate_user)):
     index_path = os.path.join(frontend_dir, "index.html")
     if os.path.exists(index_path):
         return FileResponse(index_path)
